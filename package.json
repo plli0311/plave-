@@ -1,0 +1,15 @@
+{
+  "name": "birthday-cafe-template",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/check-content.mjs",
+    "prebuild": "node scripts/bundle-tv.mjs",
+    "start": "node scripts/serve.mjs",
+    "build": "esbuild src/main.js --bundle --minify --legal-comments=inline --target=es2022 --format=iife --outfile=js/app.js"
+  },
+  "dependencies": { "three": "0.170.0" },
+  "devDependencies": { "esbuild": "0.24.0" }
+}
+

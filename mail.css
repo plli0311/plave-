@@ -1,0 +1,96 @@
+/* Keep the room visible around the sealed envelope. The open letter uses the
+   café's existing lined-paper dialog. */
+dialog.sealed-mail[open]{
+ width:min(84vw,420px,94dvh);max-width:none;max-height:none;overflow:visible;
+ background:transparent;box-shadow:none;border:0;padding:0;
+}
+.sealed-mail .close{z-index:8;right:-12px;top:-16px}
+.post-envelope{
+ position:relative;aspect-ratio:420/258;perspective:950px;container-type:inline-size;
+ color:var(--berry);isolation:isolate;
+}
+.post-envelope svg{display:block;width:100%;height:100%}
+.post-lining,.post-pocket,.post-flap,.post-slip{position:absolute;inset:0;border-radius:2.3cqw;pointer-events:none}
+.post-lining{
+ background:radial-gradient(#fff4db99 .29cqw,transparent .38cqw) 0 0/4cqw 4cqw,
+            linear-gradient(#ca7083,#ffded0 74%);
+ box-shadow:0 4cqw 9cqw #5022245c,0 .7cqw 1.4cqw #722f3c47;
+}
+.post-slip{
+ z-index:1;inset:4% 4% 6%;overflow:hidden;background:#fff6eb;
+ box-shadow:0 0 0 1px #e1a294, inset 0 0 0 4px #fff0e0,inset 0 0 0 5px #da9a90;
+ padding:6cqw 7cqw;font:italic 5cqw Cormorant,Georgia,serif;
+}
+.post-slip:after{
+ content:"";display:block;margin-top:2cqw;height:89%;
+ background:repeating-linear-gradient(transparent 0 calc(6cqw - 1px),#f0d1d3 calc(6cqw - 1px) 6cqw)
+}
+.post-pocket{
+ z-index:2;overflow:hidden;filter:drop-shadow(0 .4cqw .1cqw #cc9384);
+}
+.post-pocket>span{
+ position:absolute;bottom:9%;left:0;right:0;
+ font:italic 6.35cqw/1.1 Cormorant,Georgia,serif;color:#994251;
+}
+.post-flap{
+ z-index:3;bottom:auto;aspect-ratio:420/154;transform-origin:50% 0;
+ filter:drop-shadow(0 1.4cqw 1.3cqw #6a263229);
+}
+.post-flap div{
+ position:absolute;inset:0;display:grid;place-items:center;padding:0 0 10.7cqw 1cqw;
+ letter-spacing:1cqw;font:4.9cqw Georgia,"Times New Roman",serif;color:#8a4049;
+}
+.wax-seal{
+ position:absolute;z-index:4;left:50%;top:53%;translate:-50% -50%;
+ width:21%;aspect-ratio:1;min-height:0;min-width:0;
+ padding:0;border-radius:50%;background:transparent;
+ filter:drop-shadow(0 1.1cqw .85cqw #7c304264);touch-action:manipulation
+}
+.wax-seal svg{position:absolute;inset:0}
+.wax-seal span{
+ position:relative;margin:-.65cqw 0 0 -.35cqw;font:10.7cqw/1 Sofia,cursive;
+ color:#ffdfbb;text-shadow:0 .5cqw .2cqw #78162e,0 -.25cqw .25cqw #fff7cc;
+}
+.wax-seal:after{
+ content:'';position:absolute;right:6%;top:6%;width:23%;aspect-ratio:1;
+ background:radial-gradient(circle,#fff 8%,#fff5cd 42%,#fff9d422 74%);
+ clip-path:polygon(50% 0,61% 38%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 38%);
+ animation:wax-glint 2.3s ease-in-out infinite
+}
+.post-envelope:not(.unsealing) .wax-seal:is(:hover,:focus-visible){
+ transform:scale(1.07);filter:drop-shadow(0 .9cqw 1.4cqw #ae3a58a1)
+}
+.post-envelope:not(.unsealing) .wax-seal:active{transform:scale(.96)}
+#seal-hint{
+ position:absolute;top:calc(100% + clamp(17px,6cqw,28px));left:50%;translate:-50% 0;
+ width:max-content;background:#fff7f3f2;box-shadow:0 3px 14px #99345624,0 0 18px #ffa7bb73;
+ color:var(--rose-ink);pointer-events:none
+}
+.post-envelope.unsealing{pointer-events:none}
+.unsealing #seal-hint{opacity:0;transition:opacity .18s}
+.unsealing .wax-seal{animation:wax-release .39s ease-in forwards}
+.unsealing .post-flap{animation:post-open 1.26s ease-in-out forwards}
+.unsealing .post-flap div{opacity:0;transition:opacity .08s .53s}
+.unsealing .post-lining,.unsealing .post-pocket{animation:post-drop .52s .82s ease-in forwards}
+.unsealing .post-slip{animation:post-rise .65s .74s cubic-bezier(.32,.01,.19,1) forwards}
+.mail-paper .close{z-index:3}
+@keyframes wax-glint{0%,100%{opacity:.22;transform:scale(.55)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes wax-release{
+ 0%{transform:scale(1)}30%{transform:translateY(-6%) rotate(-9deg) scale(1.08)}
+ 100%{transform:translateY(68%) rotate(29deg) scale(.7);opacity:0}
+}
+@keyframes post-open{
+ 0%,24%{transform:rotateX(0);z-index:3}
+ 46%{transform:rotateX(89deg);z-index:3}
+ 47%{transform:rotateX(92deg);z-index:0}
+ 68%{transform:rotateX(173deg);z-index:0;opacity:1}
+ 100%{transform:translateY(66%) rotateX(174deg);z-index:0;opacity:0}
+}
+@keyframes post-drop{to{transform:translateY(62%) scale(.97);opacity:0}}
+@keyframes post-rise{
+ from{transform:translateY(0)}
+ 55%{transform:translateY(-33%)}
+ to{transform:translateY(-8%)}
+}
+@media(prefers-reduced-motion:reduce){.wax-seal:after{animation:none}}
+@media(max-height:430px){dialog.sealed-mail[open]{width:min(72vw,83dvh)}#seal-hint{top:calc(100% + 12px)}}

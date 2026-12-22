@@ -1,0 +1,14 @@
+node_modules/
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+.npmrc
+.openai/
+.vercel/
+.netlify/
+*.log
+*.zip
+*.tar
+Thumbs.db
