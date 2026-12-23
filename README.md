@@ -1,6 +1,6 @@
 # PLAVE · Happy Anniversary
 
-[进入 PLAVE 周年生咖](https://plave-anniversary-cafe.coiledgoose129.chatgpt.site)
+[进入 PLAVE 周年生咖](https://plli0311.github.io/plave-/)
 
 推开玻璃门，和五只 MMMM 一起过周年。你可以拖动它们相遇、选一位一日咖啡师、翻看小卡视频、打开信箱，或者在唱片机里选歌。
 
@@ -40,9 +40,9 @@ git push origin main
 git push origin main:gh-pages
 ```
 
-GitHub Pages 会在发布分支更新后自动部署。可在 Actions 查看 Pages 部署状态，在 Settings → Pages 核对访问地址。不要提交密码、令牌、本地配置或未经确认的私人素材。
+GitHub Pages 会在发布分支更新后自动部署。可在 [Actions](https://github.com/plli0311/plave-/actions) 查看 Pages 部署状态，在 [Settings → Pages](https://github.com/plli0311/plave-/settings/pages) 核对访问地址。不要提交密码、令牌、本地配置或未经确认的私人素材。
 
-上方的 Sites 站点独立托管，推送到 GitHub 后需要单独更新。线上使用独立的模型和图片文件，仓库额外保留了双击打开页面所需的离线资源。
+GitHub Pages 和 Sites 是两份独立部署。以上步骤只更新 GitHub Pages。线上使用独立的模型和图片文件，仓库额外保留了双击打开页面所需的离线资源。
 
 ## 署名
 
